@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Semana_6.Views.VistaEstudiante"
+             Title="Lista de Estudiantes"
+             BackgroundColor="#FFFFFF">
+
+    <VerticalStackLayout Spacing="0">
+
+        <Button Text="➕ Agregar Nuevo Estudiante"
+                Clicked="OnAgregarClicked" 
+                BackgroundColor="#0078D4"
+                TextColor="White"
+                Margin="15, 15, 15, 10"
+                CornerRadius="8"/>
+
+        <Label
+            Text="CONSUMO DE SERVICIO WEB - CRUD"
+            FontSize="22"
+            FontAttributes="Bold"
+            TextColor="#333333"
+            HorizontalTextAlignment="Center"
+            Margin="0, 0, 0, 15"/>
+
+        <ListView x:Name="listaEstudiantes" 
+                  HasUnevenRows="True"
+                  SeparatorVisibility="Default"
+                  BackgroundColor="Transparent"
+                  ItemSelected="OnListaEstudiantesItemSelected">
+
+            <ListView.Header>
+                <Grid Padding="10,8" BackgroundColor="#E0E0E0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="60"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="60"/>
+                        <ColumnDefinition Width="50"/>
+                        <ColumnDefinition Width="50"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Label Grid.Column="0" Text="Cod" FontAttributes="Bold" TextColor="#333333" HorizontalOptions="Center"/>
+                    <Label Grid.Column="1" Text="Nombre" FontAttributes="Bold" TextColor="#333333" Margin="5,0,0,0"/>
+                    <Label Grid.Column="2" Text="Apellido" FontAttributes="Bold" TextColor="#333333" Margin="5,0,0,0"/>
+                    <Label Grid.Column="3" Text="Edad" FontAttributes="Bold" TextColor="#333333" HorizontalOptions="Center"/>
+                    <Label Grid.Column="4" Text="Edit" FontAttributes="Bold" TextColor="#333333" HorizontalOptions="Center"/>
+                    <Label Grid.Column="5" Text="Del" FontAttributes="Bold" TextColor="#333333" HorizontalOptions="Center"/>
+                </Grid>
+            </ListView.Header>
+
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <Grid Padding="10,5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="50"/>
+                                <ColumnDefinition Width="50"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Label Grid.Column="0" Text="{Binding codigo}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            <Label Grid.Column="1" Text="{Binding nombre}" Margin="5,0,0,0" VerticalOptions="Center"/>
+                            <Label Grid.Column="2" Text="{Binding apellido}" Margin="5,0,0,0" VerticalOptions="Center"/>
+                            <Label Grid.Column="3" Text="{Binding edad}" HorizontalOptions="Center" VerticalOptions="Center"/>
+
+                            <Button Grid.Column="4" Text="✏️" BackgroundColor="#FFA500" TextColor="White" 
+                                    FontSize="14" Padding="0" Margin="5,0" HeightRequest="35" WidthRequest="50"
+                                    Clicked="OnEditarClicked" 
+                                    CommandParameter="{Binding .}"/>
+
+                            <Button Grid.Column="5" Text="🗑️" BackgroundColor="#DC3545" TextColor="White" 
+                                    FontSize="14" Padding="0" Margin="5,0" HeightRequest="35" WidthRequest="50"
+                                    Clicked="OnEliminarClicked" 
+                                    CommandParameter="{Binding codigo}"/>
+                        </Grid>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </VerticalStackLayout>
+</ContentPage>

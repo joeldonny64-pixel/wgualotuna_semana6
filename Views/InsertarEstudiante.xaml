@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Semana_6.Views.InsertarEstudiante"
+             Title="Crear/Editar Estudiante"
+             Padding="20">
+
+    <VerticalStackLayout Spacing="15">
+        <Label x:Name="lblTitulo" Text="INGRESAR NUEVO ESTUDIANTE" 
+               FontSize="22" FontAttributes="Bold" HorizontalTextAlignment="Center" Margin="0,0,0,10"/>
+
+        <Entry x:Name="txtCodigo" Placeholder="Código (Clave)" Keyboard="Numeric"/>
+
+        <Entry x:Name="txtNombre" Placeholder="Nombre"/>
+        <Entry x:Name="txtApellido" Placeholder="Apellido"/>
+        <Entry x:Name="txtEdad" Placeholder="Edad" Keyboard="Numeric"/>
+
+        <Button x:Name="btnGuardar" 
+                Text="GUARDAR ESTUDIANTE" 
+                Clicked="OnGuardarClicked" 
+                BackgroundColor="#28A745" 
+                TextColor="White"
+                CornerRadius="8"
+                Margin="0, 20, 0, 0"/>
+
+    </VerticalStackLayout>
+</ContentPage>
